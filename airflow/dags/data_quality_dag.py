@@ -6,12 +6,11 @@ Post-load data quality checks including:
 - Freshness checks
 - Distribution anomaly detection
 """
-from datetime import datetime, timedelta
+from datetime import datetime
 
 from airflow import DAG
 from airflow.operators.python import PythonOperator, BranchPythonOperator
 from airflow.operators.empty import EmptyOperator
-from airflow.operators.email import EmailOperator
 
 from common.utils import DEFAULT_ARGS, format_dag_tags
 

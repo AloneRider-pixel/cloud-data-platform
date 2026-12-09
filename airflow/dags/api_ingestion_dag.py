@@ -2,7 +2,6 @@
 API Ingestion Pipeline DAG.
 Scheduled API pulls with backfill support, rate limiting, and error handling.
 """
-from datetime import datetime, timedelta
 
 from airflow import DAG
 from airflow.operators.python import PythonOperator
@@ -60,12 +59,13 @@ def validate_loaded_data(**context):
     sys.path.insert(0, "/opt/airflow/dags/../../ingestion")
     from src.validators.schema_validator import DataQualityChecker
     
+    import pandas as pd
+
     ti = context["ti"]
     orders_count = ti.xcom_pull(task_ids="ingest_orders", key="extracted_count") or 0
-    products_count = ti.xcom_pull(task_ids="ingest_products", key="extracted_count") or 0
-    
+
     checker = DataQualityChecker()
-    
+
     # Check minimum row counts
     checker.check_row_count(pd.DataFrame({"x": range(orders_count)}), min_rows=0)
     

@@ -31,5 +31,5 @@ def format_dag_tags(domain: str, pipeline_type: str) -> list:
         f"domain:{domain}",
         f"type:{pipeline_type}",
         "team:data-engineering",
-        f"env:production",
+        "env:production",
     ]

@@ -4,7 +4,6 @@ Simulates a REST API for testing the ingestion pipeline.
 """
 import json
 import random
-import uuid
 from datetime import datetime, timedelta
 from http.server import HTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs
