@@ -6,7 +6,6 @@ Orders → Products → Customers → Revenue Analytics
 Flow:
   Extract → Validate → Load to S3 (Raw) → Transform (dbt) → Quality Check → Notify
 """
-from datetime import datetime, timedelta
 
 from airflow import DAG
 from airflow.operators.python import PythonOperator

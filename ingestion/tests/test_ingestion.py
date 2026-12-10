@@ -1,8 +1,6 @@
 """Tests for the ingestion layer."""
-import pytest
 import pandas as pd
 from src.validators.schema_validator import SchemaValidator, DataQualityChecker
-from src.extractors.csv_extractor import CSVExtractor
 from src.config import Config
 
 
