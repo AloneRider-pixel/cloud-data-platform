@@ -1,17 +1,17 @@
 # Core
-pandas==3.1.1
+pandas==3.1.2
 pyarrow==26.0.1
 numpy==2.5.5
 
 # AWS S3
-boto3==1.44.14
+boto3==1.44.19
 
 # HTTP / API
 requests==2.34.2
 httpx==0.29.0
 
 # Database
-sqlalchemy==2.1.9
+sqlalchemy==2.1.10
 psycopg2-binary==2.9.13
 
 # Validation
@@ -23,7 +23,7 @@ python-dotenv==1.2.4
 tenacity==9.2.1
 structlog==26.1.0
 pydantic==2.14.4
-pydantic-settings==2.16.3
+pydantic-settings==2.16.4
 
 # Testing
 pytest==9.2.0
