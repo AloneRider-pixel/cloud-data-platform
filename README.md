@@ -6,6 +6,16 @@
 
 End-to-end data-engineering reference platform for ingestion, orchestration, transformation, validation, warehouse modeling, and analytics.
 
+## What runs on every push
+
+Three CI jobs run on every push:
+
+- **ingestion-tests** - verifies the synthetic dataset is deterministic, lints the code, and runs the suite with coverage. The suite is 16 test functions across `ingestion/tests/`.
+- **dbt-validate** - installs dbt and validates the project. Be aware of the scope: `dbt/` has a project file, a profile and one macro, and no models. The Airflow tasks that call `dbt run --models staging` therefore have nothing to build until models are added. The orchestration is real; the transformation layer is a scaffold.
+- **docker-build** - builds the ingestion and dashboard images.
+
+The last run on the head of `main` passed all three. Suite sizes are test functions counted in the repository, not pass counts.
+
 ## What it demonstrates
 
 - Paginated API, CSV, and event ingestion with validation and replay-safe loading.
