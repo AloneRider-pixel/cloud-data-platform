@@ -30,7 +30,7 @@ The last run on the head of `main` passed all three. Suite sizes are test functi
 ```mermaid
 graph LR
     SRC[APIs / CSV / Events] --> ING[Python Ingestion]
-    ING --> RAW[S3 / MinIO]
+    ING --> RAW[MinIO (S3-compatible)]
     RAW --> AIR[Airflow]
     AIR --> DBT[dbt]
     DBT --> WH[(PostgreSQL)]
@@ -45,7 +45,7 @@ graph LR
 | Ingestion | Python 3.11, Requests, Pandas, PyArrow |
 | Orchestration | Apache Airflow |
 | Transformation | dbt Core project scaffold (models are not included in this repository) |
-| Object storage | AWS S3 / MinIO |
+| Object storage | MinIO locally (S3-compatible API; no AWS account used) |
 | Warehouse | PostgreSQL |
 | Quality | Pytest, Airflow data-quality DAG |
 | Delivery | Docker, GitHub Actions |
