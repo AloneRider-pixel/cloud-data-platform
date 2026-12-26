@@ -4,7 +4,7 @@
 [![CodeQL](https://github.com/AloneRider-pixel/cloud-data-platform/actions/workflows/codeql.yml/badge.svg)](https://github.com/AloneRider-pixel/cloud-data-platform/actions/workflows/codeql.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-End-to-end data-engineering reference platform for ingestion, orchestration, transformation, validation, warehouse modeling, and analytics.
+End-to-end data-engineering reference platform for ingestion, orchestration, transformation, validation, and analytics.
 
 ## What runs on every push
 
@@ -121,7 +121,7 @@ See [docs/evidence-policy.md](docs/evidence-policy.md).
 
 ## Contribution standard
 
-Preserve data contracts and quality gates when changing ingestion schemas, orchestration, or warehouse models. Add regression coverage for idempotency and reconciliation behavior.
+Preserve data contracts and quality gates when changing ingestion schemas or orchestration. Add regression coverage for idempotency and reconciliation behavior.
 
 ## Roadmap
 
