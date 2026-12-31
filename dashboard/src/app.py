@@ -3,12 +3,14 @@ Analytics Dashboard - Streamlit Application
 Displays KPIs, revenue trends, customer analytics, and pipeline health.
 """
 import os
+import sys
+from pathlib import Path
 from urllib.parse import quote_plus
 
 import pandas as pd
 import plotly.express as px
 import streamlit as st
-from sqlalchemy import create_engine, text
+from sqlalchemy import create_engine, event, text
 
 # ─── Configuration ───
 POSTGRES_HOST = os.getenv("POSTGRES_HOST", "localhost")
@@ -28,8 +30,50 @@ st.set_page_config(
 )
 
 
+# ─── Demo mode ───
+# The demo runs on the SQLite warehouse committed next to this file, so the dashboard opens with
+# data and no Postgres. It is built by build_demo_warehouse.py from the repository's own data
+# generator. Set DASHBOARD_MODE=postgres (or leave POSTGRES_HOST set) to read the real warehouse.
+DEMO_DB = Path(__file__).resolve().parent.parent / "demo_warehouse.db"
+DEMO_ALLOWED = os.getenv("DASHBOARD_MODE", "").lower() != "postgres"
+
+
+def _ensure_demo_warehouse() -> bool:
+    """Build the demo warehouse on first run, so the app ships with data and no binary in git."""
+    if DEMO_DB.exists():
+        return True
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+        import build_demo_warehouse  # noqa: PLC0415 - imported only when the demo needs it
+
+        build_demo_warehouse.main()
+    except Exception:  # pragma: no cover - a demo that cannot build says so in the sidebar
+        return False
+    return DEMO_DB.exists()
+
+
+DEMO_MODE = DEMO_ALLOWED and _ensure_demo_warehouse()
+DEMO_SCHEMAS = ("raw", "staging", "analytics", "metadata")
+
+
+def _demo_engine():
+    """SQLite has no schemas, so the demo file is attached once per schema name the SQL uses."""
+    engine = create_engine(f"sqlite:///{DEMO_DB}")
+
+    @event.listens_for(engine, "connect")
+    def _attach(dbapi_connection, _record):  # pragma: no cover - runs inside the driver
+        cursor = dbapi_connection.cursor()
+        for schema in DEMO_SCHEMAS:
+            cursor.execute(f"ATTACH DATABASE ? AS {schema}", (str(DEMO_DB),))
+        cursor.close()
+
+    return engine
+
+
 @st.cache_resource
 def get_engine():
+    if DEMO_MODE:
+        return _demo_engine()
     return create_engine(DATABASE_URL)
 
 
