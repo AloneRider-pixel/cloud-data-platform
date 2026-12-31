@@ -67,6 +67,42 @@ docs/
 .github/workflows/
 ```
 
+## Analytics dashboard
+
+`dashboard/` is a Streamlit application that reads the warehouse directly and shows what the
+pipeline produced, in four views:
+
+| View | What it shows |
+|---|---|
+| Revenue Dashboard | revenue KPIs, the daily revenue trend, and revenue by category |
+| Customer Analytics | customer KPIs, two distribution charts, and the top 10 customers by revenue |
+| Pipeline Health | the last 20 pipeline runs with status, rows processed and rows loaded |
+| Data Quality | the quality-gate results for the latest run |
+
+**Stack:** Streamlit 1.68, Plotly 7.2, pandas and SQLAlchemy over PostgreSQL. It runs as its own
+docker-compose service (`data-dashboard`) on port 8501.
+
+**The data is generated, not real.** Every figure comes from this repository's own sample dataset,
+produced deterministically by `scripts/generate_mock_data.py` and loaded through the ETL pipeline.
+The customers, orders and revenue are synthetic; no real person or company is represented. The
+dashboard says so on the page itself.
+
+```bash
+docker compose up -d
+# then open http://localhost:8501
+```
+
+**Demo mode.** The dashboard also runs with no Postgres at all, which is how it is hosted for a
+public link: if `dashboard/demo_warehouse.db` is missing it is built on first run by
+`dashboard/build_demo_warehouse.py`, from the same data generator the mock API uses, into a SQLite
+file the app attaches under the `raw`, `staging`, `analytics` and `metadata` names the SQL already
+uses. Nothing about the queries changes. Set `DASHBOARD_MODE=postgres` to force the real warehouse.
+
+```bash
+pip install -r dashboard/requirements.txt
+streamlit run dashboard/src/app.py   # builds the demo warehouse on first load
+```
+
 ## Quick start
 
 Prerequisites: Docker Compose and Python 3.11+.
