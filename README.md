@@ -92,6 +92,17 @@ docker compose up -d
 # then open http://localhost:8501
 ```
 
+**Demo mode.** The dashboard also runs with no Postgres at all, which is how it is hosted for a
+public link: if `dashboard/demo_warehouse.db` is missing it is built on first run by
+`dashboard/build_demo_warehouse.py`, from the same data generator the mock API uses, into a SQLite
+file the app attaches under the `raw`, `staging`, `analytics` and `metadata` names the SQL already
+uses. Nothing about the queries changes. Set `DASHBOARD_MODE=postgres` to force the real warehouse.
+
+```bash
+pip install -r dashboard/requirements.txt
+streamlit run dashboard/src/app.py   # builds the demo warehouse on first load
+```
+
 ## Quick start
 
 Prerequisites: Docker Compose and Python 3.11+.
