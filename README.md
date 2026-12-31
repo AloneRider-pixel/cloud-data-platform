@@ -67,6 +67,31 @@ docs/
 .github/workflows/
 ```
 
+## Analytics dashboard
+
+`dashboard/` is a Streamlit application that reads the warehouse directly and shows what the
+pipeline produced, in four views:
+
+| View | What it shows |
+|---|---|
+| Revenue Dashboard | revenue KPIs, the daily revenue trend, and revenue by category |
+| Customer Analytics | customer KPIs, two distribution charts, and the top 10 customers by revenue |
+| Pipeline Health | the last 20 pipeline runs with status, rows processed and rows loaded |
+| Data Quality | the quality-gate results for the latest run |
+
+**Stack:** Streamlit 1.68, Plotly 7.2, pandas and SQLAlchemy over PostgreSQL. It runs as its own
+docker-compose service (`data-dashboard`) on port 8501.
+
+**The data is generated, not real.** Every figure comes from this repository's own sample dataset,
+produced deterministically by `scripts/generate_mock_data.py` and loaded through the ETL pipeline.
+The customers, orders and revenue are synthetic; no real person or company is represented. The
+dashboard says so on the page itself.
+
+```bash
+docker compose up -d
+# then open http://localhost:8501
+```
+
 ## Quick start
 
 Prerequisites: Docker Compose and Python 3.11+.
