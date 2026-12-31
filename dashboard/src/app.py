@@ -81,6 +81,11 @@ page = st.sidebar.radio(
 )
 st.sidebar.markdown("---")
 st.sidebar.info("Queries are cached for up to 5 minutes. Reload or change pages to request data again.")
+st.sidebar.warning(
+    "Every figure here comes from this repository's generated sample dataset "
+    "(scripts/generate_mock_data.py) loaded through the ETL pipeline. The customers, "
+    "orders and revenue are synthetic: no real person or company is represented."
+)
 
 
 # ─── Revenue Dashboard ───
