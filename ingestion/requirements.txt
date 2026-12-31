@@ -4,7 +4,7 @@ pyarrow==26.0.1
 numpy==2.5.5
 
 # AWS S3
-boto3==1.45.5
+boto3==1.45.8
 
 # HTTP / API
 requests==2.34.2
@@ -19,7 +19,7 @@ jsonschema==4.26.0
 cerberus==1.3.8
 
 # Utilities
-python-dotenv==1.2.4
+python-dotenv==1.2.5
 tenacity==9.2.1
 structlog==26.1.0
 pydantic==2.14.4
